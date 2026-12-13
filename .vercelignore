@@ -1,0 +1,7 @@
+.a
+models
+venv
+dist
+data
+*.py
+requirements.txt

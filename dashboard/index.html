@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CardioLab | Heart disease risk model</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<header><nav><strong><img src="icon.svg" alt="" width="36">CardioLab</strong>
+<a href="#overview">Overview</a><a href="#charts">Charts</a><a href="#resources">Resources</a>
+<a class="report" href="Report.pdf">View report &#8599;</a></nav></header>
+<main id="overview">
+<small>MODEL EVALUATION</small>
+<h1>Heart disease risk model</h1>
+<div class="line"><span id="summary"></span>
+<div id="switch" role="group" aria-label="Classification threshold"></div></div>
+<div id="error" role="alert"></div>
+<div id="cards" aria-live="polite"></div>
+<div class="pair">
+<section><h2>Test predictions</h2><p>Outcomes at the selected threshold</p>
+<div id="outcomes"></div><div id="note"></div></section>
+<section><div class="line"><h2>Model comparison</h2>
+<select aria-label="Cross-validation metric" id="metric"><option value="auc">ROC-AUC</option><option value="accuracy">Accuracy</option><option value="recall">Recall</option><option value="precision">Precision</option><option value="f1">F1 score</option></select></div>
+<p>Mean score across repeated 5-fold cross-validation</p><div id="bars"></div></section>
+</div>
+<h2 id="charts">Evaluation charts</h2>
+<div id="gallery"></div>
+<dialog><form method="dialog"><button>Close</button></form><img alt=""></dialog>
+<h2 id="resources">Project resources</h2>
+<section id="files">
+<a href="Report.pdf">Full report · PDF</a><a href="Report.docx">Full report · DOCX</a>
+<a href="results/report.md">Run report · MD</a><a href="results/metrics.json">Metrics · JSON</a>
+<a href="results/feature_importance.csv">Feature importance · CSV</a>
+<a href="https://github.com/AmjadAzward/heart-disease-risk-model">Code &amp; data · GitHub</a></section>
+<footer>Educational project only. Results are based on a small test sample. The model has no clinical validation and does not provide medical advice.</footer>
+</main>
+<script src="app.js"></script>
+</html>
