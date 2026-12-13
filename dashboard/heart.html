@@ -1,0 +1,22 @@
+<main>
+<p class="alert"><strong>Possible heart attack?</strong> If you have new chest pressure, sudden shortness of breath or other <a href="https://www.cdc.gov/heart-disease/about/heart-attack.html">warning signs</a>, call local emergency services immediately. Do not wait for a result.</p>
+<div class="modes" role="group" aria-label="Assessment mode">
+<button id="basic" aria-pressed="true">Basic assessment<span>Everyday questions</span></button>
+<button id="advanced" aria-pressed="false">Advanced model<span>Clinical test results</span></button>
+</div>
+<section>
+<div id="intro"></div>
+<div class="line"><strong id="stage"></strong><progress aria-labelledby="stage"></progress></div>
+<form id="assessment" autocomplete="off" method="post">
+<h2 id="heading" tabindex="-1"></h2>
+<p id="help"></p>
+<div id="questions"></div>
+<div class="actions"><button type="button" id="back">Back</button><button class="primary" id="submit" disabled>Review my answers</button>
+<button type="reset">Clear answers</button></div>
+</form>
+<div id="result" hidden tabindex="-1"></div>
+</section>
+<aside id="privacy"></aside>
+</main>
+<noscript>Enable JavaScript to use this assessment.</noscript>
+<script type="module" src="assessment.mjs"></script>

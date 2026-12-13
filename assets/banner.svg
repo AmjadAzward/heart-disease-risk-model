@@ -8,8 +8,8 @@
 <rect x="670" width="410" height="240" fill="url(#grid)"/>
 <g font-family="Arial,sans-serif" fill="white">
 <text x="55" y="64" font-size="19" font-weight="bold" letter-spacing="5" fill="#65efd9">CARDIOLAB</text>
-<text x="52" y="135" font-size="48" font-weight="bold">Heart disease risk model</text>
-<text x="55" y="186" font-size="22" fill="#c3d4ff">Heart health assessments and model evaluation</text>
+<text x="52" y="135" font-size="48" font-weight="bold">Heart health &amp; diabetes</text>
+<text x="55" y="186" font-size="22" fill="#c3d4ff">Personal guides, health tools and model evaluation</text>
 </g>
 <path d="M675 128H750L779 88L805 152L847 33L883 201L916 115L948 128H1040" fill="none" stroke="url(#line)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

@@ -1,48 +1,12 @@
-<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; form-action 'none'; base-uri 'none'">
-<title>CardioLab | Heart health assessment</title>
-<link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="assessment.css">
-<header><nav><strong><img src="icon.svg" alt="" width="36">CardioLab</strong>
-<a href="#sources">Sources</a><a class="report" href="research.html">Research dashboard &#8599;</a></nav></header>
 <main>
-<div class="hero">
-<small>HEART HEALTH</small>
-<h1>What affects your heart health?</h1>
-<p>Review your risk factors and prepare questions for your next appointment.</p>
-<svg viewBox="0 0 240 140" aria-hidden="true">
-<path fill="#fff" opacity=".12" d="M120 135C-25 39 84 -28 120 31C163 -28 265 39 120 135Z"/>
-<path d="M6 74H73L90 51L106 95L127 21L144 114L162 63L172 74H234" fill="none" stroke="#74f3db" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-</svg>
+<div class="welcome">
+<div><small id="eyebrow">CARDIOLAB / HEALTH TOOLS</small>
+<h1 id="headline">Know what to ask at your next checkup.</h1>
+<p id="description">Explore heart and diabetes risk factors, track readings and prepare a personal discussion guide.</p>
+<a class="primary" id="start" href="heart.html">Start heart assessment</a>
+<a id="second" href="diabetes.html">Review diabetes factors</a></div>
+<img width="440" height="390" alt="" src="cover.svg">
 </div>
-<p class="alert"><strong>Possible heart attack?</strong> If you have new chest pressure, sudden shortness of breath or other <a href="https://www.cdc.gov/heart-disease/about/heart-attack.html">warning signs</a>, call local emergency services immediately. Do not wait for a result.</p>
-<div class="modes" role="group" aria-label="Assessment mode">
-<button id="basic" aria-pressed="true">Basic assessment<span>Everyday questions</span></button>
-<button id="advanced" aria-pressed="false">Advanced model<span>Clinical test results</span></button>
-</div>
-<section>
-<form id="assessment" autocomplete="off" method="post">
-<h2 id="heading" tabindex="-1"></h2>
-<p id="help"></p>
-<div id="questions"></div>
-<div class="actions"><button class="primary" id="submit" disabled>Review my answers</button>
-<button type="reset">Clear answers</button></div>
-</form>
-<div id="result" hidden tabindex="-1"></div>
-</section>
-<footer id="sources">
-<strong>Privacy and limitations</strong>
-<p>Answers stay in this tab. CardioLab does not send or save them. A PDF you save will contain your answers. Both tools are educational and cannot diagnose or rule out heart disease.</p>
-<a href="https://www.cdc.gov/heart-disease/risk-factors/index.html">CDC risk factors</a> ·
-<a href="https://archive.ics.uci.edu/dataset/45/heart+disease">UCI Cleveland data</a> ·
-<a href="research.html">Research results</a>
-</footer>
+<div id="highlights"></div>
+<div id="routes"></div>
 </main>
-<noscript>Enable JavaScript to use this assessment.</noscript>
-<script type="module" src="assessment.mjs"></script>
-</html>

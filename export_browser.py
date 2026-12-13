@@ -39,6 +39,14 @@ params = {
         for name, values in zip(cats, encoder.categories_)
     },
 }
+# Reference contributions for interventional linear SHAP in transformed space.
+reference = train.dropna()
+ref = core.clean_and_engineer(reference, "heart")
+params["version"] = "cleveland-lr-1"
+params["reference"] = {key: float(ref[key].mean() * w) for key, w in params["weights"].items()}
+for key, mapping in params["categories"].items():
+    params["reference"][key] = float(ref[key].map(mapping).mean())
+params["base"] = offset + sum(params["reference"].values())
 complete = data.dropna()
 js = """
 import {score} from './dashboard/model.mjs';

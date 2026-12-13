@@ -1,0 +1,22 @@
+<main>
+<small>LEARN / METHODS</small><h1>How CardioLab works</h1>
+<p>Prepare for an appointment, understand the measurements on a report and explore the limits of machine learning.</p>
+<h2>Heart and diabetes library</h2>
+<section>
+<details open><summary>What can I change?</summary><p>Activity and smoking are habits you can discuss with your care team. Age and family history help provide context. Blood pressure, cholesterol and diabetes may need monitoring even if you feel well.</p><a href="https://www.cdc.gov/heart-disease/risk-factors/index.html">CDC heart disease risk factors</a></details>
+<details><summary>Who should ask about a diabetes test?</summary><p>Having a parent or sibling with type 2 diabetes, a history of gestational diabetes or prediabetes are reasons to discuss testing. Only a clinical assessment with appropriate testing can establish a diagnosis.</p><a href="https://www.cdc.gov/diabetes/risk-factors/index.html">CDC diabetes risk factors</a></details>
+<details><summary>How do I read a blood pressure measurement?</summary><p>The first number is systolic pressure during a heartbeat. The second is diastolic pressure between beats. Record both in mmHg. Discuss repeated readings with a clinician.</p><a href="https://www.cdc.gov/high-blood-pressure/about/index.html">CDC blood pressure guide</a></details>
+<details><summary>What does the advanced form require?</summary><p>ECG refers to an electrocardiogram, a recording of heart electrical activity. ST depression and slope describe part of the tracing during exercise. The vessel count and thallium fields come from imaging tests. Use the exact categories from a clinical report. Leave the experiment if a value is unknown.</p><a href="https://archive.ics.uci.edu/dataset/45/heart+disease">UCI data dictionary</a></details>
+<details><summary>What if I have symptoms right now?</summary><p>New chest pressure, sudden shortness of breath or other possible heart attack symptoms require immediate help. Call your local emergency services now.</p><a href="https://www.cdc.gov/heart-disease/about/heart-attack.html">CDC warning signs</a></details>
+</section>
+<h2>Model card · Cleveland LR 1</h2>
+<section><p>Educational use only. The advanced model uses 13 inputs and three derived features to distinguish historical records with coronary disease (num &gt; 0). It cannot diagnose, forecast an event or decide treatment. The basic guides use checklist rules.</p>
+<p>The UCI Cleveland sample is small and historical, with ages 29–77 and two recorded sex categories. The class-weighted logistic regression trained on 242 rows. The browser accepts complete inputs only. See the evaluation below for performance on the remaining complete rows.</p>
+<p>The experiment explains the largest contributions to the model’s log odds relative to complete training records using linear SHAP. Correlated measurements and their interactions can share credit. The values describe model behaviour and cannot identify causes.</p>
+<a href="research.html">Explore the separate stacked ensemble</a></section>
+<div id="evaluation"></div>
+<h2>Data and privacy</h2>
+<section><p>Calculations run locally. Saving is optional. Saved readings and assessment summaries are unencrypted in this browser profile. Anyone with access to it may see them. Delete them in the journal. Clearing browser data also removes them. PDFs are separate copies.</p>
+<p>Data credit to Janosi, Steinbrunn, Pfisterer and Detrano, <a href="https://doi.org/10.24432/C52P4X">Heart Disease, UCI Machine Learning Repository</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We transformed features and derived binary labels for these experiments.</p>
+<a href="https://github.com/AmjadAzward/heart-disease-risk-model">Code and reproduction instructions</a></section>
+</main>

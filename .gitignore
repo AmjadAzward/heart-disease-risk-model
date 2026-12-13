@@ -5,3 +5,5 @@ models/
 
 .vercel/
 dist/
+
+node_modules/

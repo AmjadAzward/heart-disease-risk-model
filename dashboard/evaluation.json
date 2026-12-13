@@ -1,0 +1,98 @@
+{
+  "calibration": [
+    [
+      0.057,
+      0.0
+    ],
+    [
+      0.385,
+      0.214
+    ],
+    [
+      0.843,
+      0.857
+    ],
+    [
+      0.981,
+      0.929
+    ]
+  ],
+  "groups": {
+    "Under 55": {
+      "n": 25,
+      "positives": 7,
+      "auc": 0.992,
+      "brier": 0.064
+    },
+    "55 and over": {
+      "n": 32,
+      "positives": 21,
+      "auc": 0.905,
+      "brier": 0.11
+    },
+    "Female": {
+      "n": 19,
+      "positives": 7,
+      "auc": 1.0,
+      "brier": 0.034
+    },
+    "Male": {
+      "n": 38,
+      "positives": 21,
+      "auc": 0.93,
+      "brier": 0.118
+    }
+  },
+  "benchmarks": {
+    "Logistic regression": {
+      "n": 57,
+      "positives": 28,
+      "auc": 0.953,
+      "brier": 0.09
+    },
+    "Random forest": {
+      "n": 57,
+      "positives": 28,
+      "auc": 0.953,
+      "brier": 0.1
+    },
+    "XGBoost": {
+      "n": 57,
+      "positives": 28,
+      "auc": 0.954,
+      "brier": 0.092
+    },
+    "CatBoost": {
+      "n": 57,
+      "positives": 28,
+      "auc": 0.961,
+      "brier": 0.085
+    }
+  },
+  "external": {
+    "hungarian": {
+      "total": 294,
+      "complete": 1,
+      "n": 292,
+      "positives": 105,
+      "auc": 0.852,
+      "brier": 0.158
+    },
+    "switzerland": {
+      "total": 123,
+      "complete": 0,
+      "n": 120,
+      "positives": 112,
+      "auc": 0.8,
+      "brier": 0.124
+    },
+    "va": {
+      "total": 200,
+      "complete": 1,
+      "n": 143,
+      "positives": 111,
+      "auc": 0.693,
+      "brier": 0.164
+    }
+  }
+}

@@ -1,0 +1,20 @@
+<main><small>TOOLS / 01</small><h1>Health calculators</h1>
+<div class="toolgrid">
+<section><h2>Adult BMI</h2><p>A screening measure for adults 20 and older. It cannot diagnose a health condition.</p>
+<form id="bmi" autocomplete="off" method="post">
+<label>Units<select id="units"><option>Metric</option><option>Imperial</option></select></label>
+<label id="height">Height (cm)<input type="number" required step="any" min="1" max="300"></label>
+<label id="weight">Weight (kg)<input type="number" required step="any" min="1" max="800"></label>
+<button class="primary">Calculate BMI</button><output id="answer"></output></form>
+<a href="https://www.cdc.gov/bmi/adult-calculator/index.html">About BMI at CDC</a></section>
+<section><h2>Record a measurement</h2><p>Use your own readings. No account required.</p>
+<form id="measurement" autocomplete="off" method="post">
+<label>Reading type<select id="kind"><option value="bp">Blood pressure (mmHg)</option><option value="chol">Total cholesterol (mg/dL)</option><option value="weight">Weight (kg)</option></select></label>
+<label>Date<input id="date" type="date" required></label>
+<label id="first">Systolic<input type="number" min="1" max="500" required></label>
+<label id="secondValue">Diastolic<input type="number" min="1" max="500" required></label>
+<button class="primary">Save on this device</button>
+<output id="saved"></output>
+</form></section></div>
+<aside id="privacy"></aside>
+</main>
