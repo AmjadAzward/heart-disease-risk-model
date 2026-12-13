@@ -4,20 +4,37 @@ const url=process.env.URL || 'http://127.0.0.1:8146';
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME});
  try{
-  const page=await browser.newPage();
+  const page=await browser.newPage({hasTouch:true});
   page.setDefaultTimeout(12000);
   const errors=[];
   page.on('pageerror',e=>{errors.push(e.message); console.log(e.message)});
   const go=async name=>{
     await page.goto(url+'/'+name+'.html',{waitUntil:'load'});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),page.viewportSize().width,name);
+    const mobile=page.viewportSize().width<=1050;
+    assert.equal(await page.isVisible('#menu'),mobile);
+    assert.equal(await page.isVisible('#navigation'),!mobile);
+    if(mobile){
+      await page.tap('#menu');
+      assert.equal(await page.locator('#navigation a:visible').count(),7);
+      assert.equal(await page.getAttribute('#navigation [aria-current]','href'),name+'.html');
+      await page.keyboard.press('Escape');
+      assert.equal(await page.isVisible('#navigation'),false);
+    }
   };
-  for (const width of [1280,375,320]){
+  for (const width of [1280,768,375,320]){
    await page.setViewportSize({width,height:900});
    await go('index');
    if(width===1280&&process.env.CAPTURE)await page.screenshot({path:'assets/home.png',fullPage:true});
    await page.click('#theme');
-   await page.click('#theme');
+   if(width<=1050){
+    await page.tap('#menu');
+    await page.tap('#theme');
+    assert.equal(await page.isVisible('#navigation'),false);
+    await page.tap('#menu');
+    await page.tap('#navigation a[href="heart.html"]');
+    await page.waitForURL('**/heart.html');
+   }else await page.click('#theme');
    for(const mode of ['heart','diabetes','advanced']){
     await go(mode==='advanced'?'heart':mode);
     if(mode==='advanced')await page.click('#advanced');

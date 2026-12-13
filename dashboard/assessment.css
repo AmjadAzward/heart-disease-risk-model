@@ -30,9 +30,6 @@ dl{gap:6px;font-size:14px}
 #result:focus,h2:focus{outline:none}
 @media(max-width:890px){
 .hero svg{display:none}
-nav{display:flex;gap:10px}
-nav strong{font-size:19px}
-nav a:first-of-type{display:none}
 .hero,section{padding:19px}
 #questions{grid-template-columns:1fr}
 }
@@ -41,7 +38,6 @@ nav a:first-of-type{display:none}
 .modes button,.modes [aria-pressed=true]{padding:12px 9px;font-size:15px}
 .modes button:before{display:none}
 span{font-size:12px}
-.report{font-size:12px;padding:9px 6px}
 }
 @media print{
 header,.modes,.hero,.actions,#assessment,.alert,footer a{display:none}

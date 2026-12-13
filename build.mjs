@@ -44,9 +44,13 @@ ${assess?'<link rel="stylesheet" href="assessment.css">':''}
 <script type="module" src="site.mjs"></script></head>
 <body data-page="${id}"><header><nav>
 <a class="brand" href="index.html"><img width="35" alt="" src="icon.svg">CardioLab</a>
-<div class="links">${nav}</div>
 ${assess||id==='index'?'<select id="language" aria-label="Language"><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select>':''}
 <button id="theme" aria-label="Dark mode" title="Dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+<button id="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false">
+<svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+<path d="M3 5h18M3 12h18M3 19h18"/><path d="M5 5l14 14M19 5L5 19"/>
+</svg></button>
+<div id="navigation" class="links">${nav}</div>
 </nav></header>
 ${body}
 <footer class="end">CardioLab · Educational tools only. These tools cannot diagnose or rule out illness. <a href="about.html">Methods and privacy</a></footer>

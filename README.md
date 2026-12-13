@@ -20,7 +20,7 @@
 
 [![CardioLab home](assets/home.png)](https://heart-disease-risk-model-xi.vercel.app)
 
-The home page and basic heart and type 2 diabetes questionnaires support English, Sinhala and Tamil. The translations have not had clinical language review. The advanced form, calculators, journal, library and research pages use English. The site includes a dark theme and respects reduced motion preferences.
+The home page and basic heart and type 2 diabetes questionnaires support English, Sinhala and Tamil. The translations have not had clinical language review. The advanced form, calculators, journal, library and research pages use English. The mobile and tablet menu opens from the top right. Tap outside it or press Escape to close it. The site includes a dark theme and respects reduced motion preferences.
 
 | Tool | What you need | What you get |
 | :--- | :--- | :--- |
@@ -228,4 +228,4 @@ npx playwright-core install chromium
 node tests/browser.cjs
 ```
 
-The [GitHub Actions workflow](.github/workflows/check.yml) runs the same browser checks on pushes and pull requests. The tests cover all seven pages, three viewport sizes, form validation, local saves, PDF generation, language switching and research controls.
+The [GitHub Actions workflow](.github/workflows/check.yml) runs the same browser checks on pushes and pull requests. The tests cover all seven pages, four viewport sizes, touch navigation, form validation, local saves, PDF generation, language switching and research controls.

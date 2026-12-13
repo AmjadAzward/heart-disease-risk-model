@@ -65,8 +65,24 @@ progress{width:75%;accent-color:#128373}
 .track div,#plot svg{animation:reveal .5s ease-out}
 @keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 }
+#menu,#menu path:last-child,#menu[aria-expanded=true] path:first-child{display:none}
+#menu[aria-expanded=true] path:last-child{display:block}
+@media(min-width:1051px){
+.links{order:-1}
+body nav .brand{order:-2}
+}
 @media(max-width:1050px){
-.links{order:4;width:100%;gap:12px 20px}
+body nav{position:relative;min-height:64px;padding:10px 0;gap:10px}
+#menu,#theme{display:grid;place-items:center;width:44px;height:44px;padding:0}
+#menu{background:var(--ink);color:var(--paper);border-radius:12px}
+#menu[aria-expanded=true]{background:var(--blue);color:var(--paper)}
+.links{position:absolute;z-index:5;top:100%;right:0;display:none;width:min(100%,360px);max-height:calc(100dvh - 84px);overflow:auto;overscroll-behavior:contain;padding:8px;gap:2px;background:var(--paper);border:1px solid var(--border);border-radius:16px;box-shadow:0 16px 42px #0c1a4033}
+#menu[aria-expanded=true]+.links{display:grid;grid-template-columns:1fr}
+.links a{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:10px 16px;font-size:16px;border-radius:10px}
+.links a:hover,.links [aria-current]{background:var(--bg);box-shadow:none;text-decoration:none}
+.links [aria-current]::after{content:"";width:8px;height:8px;background:var(--blue);border-radius:50%}
+nav select{height:44px}
+
 body nav .brand{margin-right:auto}
 }
 @media(max-width:760px){
@@ -76,14 +92,36 @@ body nav .brand{margin-right:auto}
 #routes,.toolgrid{grid-template-columns:1fr}
 body nav{gap:8px}
 body nav .brand{font-size:18px}
-.links{gap:8px 15px;margin-top:8px}
-.links a{font-size:13px}
+input,select,#assessment input,#assessment select{font-size:16px;min-height:44px}
+button,.primary{min-height:44px}
+.toolgrid section,.toolgrid input,.entry>*,.effect>*,#gallery button{min-width:0;overflow-wrap:anywhere}
+#plot+.line,.line{flex-wrap:wrap}
+#gallery button{padding:10px}
+#gallery img{max-width:100%}
+#files a{display:block;padding:5px 0}
+.welcome a{display:block;text-align:center;margin:6px 0}
+.welcome .primary{margin-right:0}
+#result dl{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);overflow-wrap:anywhere}
+.effect{grid-template-columns:minmax(0,1fr) 23% 50px}
+.scroll{overscroll-behavior-x:contain}
+td,th{padding:10px 7px}
+
 .entry{grid-template-columns:1fr 1fr}
-nav select{font-size:12px;max-width:104px}
+nav select{font-size:16px;max-width:105px}
 main{padding-top:18px}
 #intro h1{font-size:25px}
 #assessment .actions{gap:4px}
 #assessment button{padding:10px}
+}
+@media(max-width:400px){
+body nav{gap:4px;width:95%}
+body nav .brand{font-size:16px;gap:5px}
+.brand img{width:29px}
+nav select{max-width:94px;padding:4px}
+#switch button{padding-inline:10px}
+#cards section{padding:12px}
+#outcomes{gap:12px}
+#outcomes>div:last-child{width:100%}
 }
 @media print{
 :root.dark{--ink:black;--paper:white;--muted:#222;--bg:white;color-scheme:light}

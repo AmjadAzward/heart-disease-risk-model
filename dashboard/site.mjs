@@ -31,6 +31,31 @@ if($('#language')){
     ta:['முகப்பு','இதயம்','நீரிழிவு','கணிப்பான்கள்','பதிவுகள்','ஆய்வு','அறிவோம்']};
   if(labels[lang]) document.querySelectorAll('.links a').forEach((a,i)=>a.textContent=labels[lang][i]);
 }
+const menu=$('#menu');
+const nav=$('nav');
+const mobile=matchMedia('(max-width: 1050px)');
+menu.setAttribute('aria-label', {en:'Menu',si:'මෙනුව',ta:'பட்டியல்'}[lang]);
+function closeMenu(){
+  menu.setAttribute('aria-expanded','false');
+}
+menu.onclick=()=>{
+  menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true');
+};
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){
+    closeMenu();
+    menu.focus();
+  }
+});
+document.addEventListener('click',event=>{
+  if(!menu.contains(event.target)) closeMenu();
+});
+document.addEventListener('focusin',event=>{
+  if(!nav.contains(event.target)) closeMenu();
+});
+mobile.addEventListener('change',closeMenu);
+window.addEventListener('pagehide',closeMenu);
+
 if(page==='index'){
   const copy={
     en:['CARDIOLAB / HEALTH TOOLS','Know what to ask at your next checkup.','Explore heart and diabetes risk factors, track readings and prepare a personal discussion guide.','Start heart assessment','Review diabetes factors','No account · Calculations stay in your browser · Educational use only','Health calculators','Calculate BMI and record blood pressure or cholesterol.','Personal journal','See trends in the readings you choose to save.','Research dashboard','Explore the evidence behind the models.'],
