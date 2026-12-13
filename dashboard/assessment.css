@@ -1,0 +1,53 @@
+main{max-width:960px;padding-top:26px}
+.hero{position:relative;background:linear-gradient(110deg,#132441,#224e99);color:white;padding:30px 34px;border-radius:20px}
+.hero small{color:#76e8d1}
+.hero p{color:#d9e6ff;margin-bottom:0;font-size:16px}
+.hero svg{position:absolute;width:22%;right:3%;top:8%;height:84%}
+.hero h1{font-size:clamp(30px,3.6vw,40px)}
+.alert{color:#853443;background:#fff0f1;border-radius:10px;padding:12px 18px;margin:16px 0 24px}
+.alert a{color:inherit;text-decoration:underline}
+.modes,#questions,dl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.modes{margin-bottom:15px}
+.modes button{border:1px solid #d5deed;border-radius:14px;background:white;text-align:left;font-size:17px;padding:16px 20px}
+.modes button:before{content:'';float:right;width:14px;height:14px;border-radius:50%;border:2px solid #bcc9da;margin-top:10px}
+.modes [aria-pressed=true]{background:#edf3ff;border:2px solid #4166d4;padding:15px 19px}
+.modes [aria-pressed=true]:before{border:5px solid #4166d4;width:8px;height:8px}
+span{display:block;color:#52637f;font-weight:400;font-size:14px;margin-top:4px}
+section{padding:28px}
+h2{font-size:23px}
+#questions{margin:24px 0;gap:18px 26px}
+label{display:flex;flex-direction:column;justify-content:space-between;font-size:14px;font-weight:600}
+input,select{font:inherit;font-weight:400;color:#192b46;background:#fafbfe;padding:11px;border:1px solid #c7d1e1;border-radius:8px;margin-top:7px;width:100%;min-width:0}
+label{min-width:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+button:hover{background:#edf2fc}
+.primary{background:#345ac9;color:white;padding:13px 19px}
+.primary:hover{background:#2345a8}
+h3{margin-bottom:6px}
+li{margin:9px 0}
+dd{margin:0;font-weight:bold}
+dl{gap:6px;font-size:14px}
+#result:focus,h2:focus{outline:none}
+@media(max-width:890px){
+.hero svg{display:none}
+nav{display:flex;gap:10px}
+nav strong{font-size:19px}
+nav a:first-of-type{display:none}
+.hero,section{padding:19px}
+#questions{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+.modes{gap:8px}
+.modes button,.modes [aria-pressed=true]{padding:12px 9px;font-size:15px}
+.modes button:before{display:none}
+span{font-size:12px}
+.report{font-size:12px;padding:9px 6px}
+}
+@media print{
+header,.modes,.hero,.actions,#assessment,.alert,footer a{display:none}
+body,section{background:white;color:black;border:none;box-shadow:none}
+main,section,footer{padding:0}
+main{width:100%}
+main:before{content:"CardioLab   /   Heart health review";font-weight:bold}
+}
+#assessment{text-align:left}

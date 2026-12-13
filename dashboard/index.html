@@ -2,36 +2,47 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CardioLab | Heart disease risk model</title>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; form-action 'none'; base-uri 'none'">
+<title>CardioLab | Heart health assessment</title>
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assessment.css">
 <header><nav><strong><img src="icon.svg" alt="" width="36">CardioLab</strong>
-<a href="#overview">Overview</a><a href="#charts">Charts</a><a href="#resources">Resources</a>
-<a class="report" href="Report.pdf">View report &#8599;</a></nav></header>
-<main id="overview">
-<small>MODEL EVALUATION</small>
-<h1>Heart disease risk model</h1>
-<div class="line"><span id="summary"></span>
-<div id="switch" role="group" aria-label="Classification threshold"></div></div>
-<div id="error" role="alert"></div>
-<div id="cards" aria-live="polite"></div>
-<div class="pair">
-<section><h2>Test predictions</h2><p>Outcomes at the selected threshold</p>
-<div id="outcomes"></div><div id="note"></div></section>
-<section><div class="line"><h2>Model comparison</h2>
-<select aria-label="Cross-validation metric" id="metric"><option value="auc">ROC-AUC</option><option value="accuracy">Accuracy</option><option value="recall">Recall</option><option value="precision">Precision</option><option value="f1">F1 score</option></select></div>
-<p>Mean score across repeated 5-fold cross-validation</p><div id="bars"></div></section>
+<a href="#sources">Sources</a><a class="report" href="research.html">Research dashboard &#8599;</a></nav></header>
+<main>
+<div class="hero">
+<small>HEART HEALTH</small>
+<h1>What affects your heart health?</h1>
+<p>Review your risk factors and prepare questions for your next appointment.</p>
+<svg viewBox="0 0 240 140" aria-hidden="true">
+<path fill="#fff" opacity=".12" d="M120 135C-25 39 84 -28 120 31C163 -28 265 39 120 135Z"/>
+<path d="M6 74H73L90 51L106 95L127 21L144 114L162 63L172 74H234" fill="none" stroke="#74f3db" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
 </div>
-<h2 id="charts">Evaluation charts</h2>
-<div id="gallery"></div>
-<dialog><form method="dialog"><button>Close</button></form><img alt=""></dialog>
-<h2 id="resources">Project resources</h2>
-<section id="files">
-<a href="Report.pdf">Full report · PDF</a><a href="Report.docx">Full report · DOCX</a>
-<a href="results/report.md">Run report · MD</a><a href="results/metrics.json">Metrics · JSON</a>
-<a href="results/feature_importance.csv">Feature importance · CSV</a>
-<a href="https://github.com/AmjadAzward/heart-disease-risk-model">Code &amp; data · GitHub</a></section>
-<footer>Educational project only. Results are based on a small test sample. The model has no clinical validation and does not provide medical advice.</footer>
+<p class="alert"><strong>Possible heart attack?</strong> If you have new chest pressure, sudden shortness of breath or other <a href="https://www.cdc.gov/heart-disease/about/heart-attack.html">warning signs</a>, call local emergency services immediately. Do not wait for a result.</p>
+<div class="modes" role="group" aria-label="Assessment mode">
+<button id="basic" aria-pressed="true">Basic assessment<span>Everyday questions</span></button>
+<button id="advanced" aria-pressed="false">Advanced model<span>Clinical test results</span></button>
+</div>
+<section>
+<form id="assessment" autocomplete="off" method="post">
+<h2 id="heading" tabindex="-1"></h2>
+<p id="help"></p>
+<div id="questions"></div>
+<div class="actions"><button class="primary" id="submit" disabled>Review my answers</button>
+<button type="reset">Clear answers</button></div>
+</form>
+<div id="result" hidden tabindex="-1"></div>
+</section>
+<footer id="sources">
+<strong>Privacy and limitations</strong>
+<p>Answers stay in this tab. CardioLab does not send or save them. A PDF you save will contain your answers. Both tools are educational and cannot diagnose or rule out heart disease.</p>
+<a href="https://www.cdc.gov/heart-disease/risk-factors/index.html">CDC risk factors</a> ·
+<a href="https://archive.ics.uci.edu/dataset/45/heart+disease">UCI Cleveland data</a> ·
+<a href="research.html">Research results</a>
+</footer>
 </main>
-<script src="app.js"></script>
+<noscript>Enable JavaScript to use this assessment.</noscript>
+<script type="module" src="assessment.mjs"></script>
 </html>

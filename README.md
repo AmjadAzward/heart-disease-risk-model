@@ -8,9 +8,9 @@
 [![Streamlit](https://img.shields.io/badge/Streamlit-E34561?style=for-the-badge&logo=streamlit&logoColor=white)](app.py)
 [![JavaScript](https://img.shields.io/badge/JavaScript-008571?style=for-the-badge&logo=javascript&logoColor=white)](dashboard/app.js)
 
-**Explore how a classification threshold changes the number of missed cases and false alarms.**
+**Review heart disease risk factors, prepare for a health visit and explore a clinical model.**
 
-[Live dashboard](https://heart-disease-risk-model-xi.vercel.app) | [Results](#results) | [Quick start](#quick-start) | [Pipeline](#pipeline) | [Deployment](#deployment) | [PDF report](Report.pdf)
+[Start assessment](https://heart-disease-risk-model-xi.vercel.app) | [Research dashboard](https://heart-disease-risk-model-xi.vercel.app/research.html) | [Results](#results) | [Quick start](#quick-start) | [Pipeline](#pipeline) | [Deployment](#deployment) | [PDF report](Report.pdf)
 
 </div>
 
@@ -18,14 +18,32 @@
 
 ## Overview
 
-CardioLab compares four models on 303 heart disease records. The [dashboard](https://heart-disease-risk-model-xi.vercel.app) lets you switch between two saved thresholds, rank models by five metrics and enlarge seven evaluation charts. The Python pipeline also supports the Pima diabetes dataset. Train locally to use the Streamlit calculator.
+Choose a tool according to the information you have.
+
+| Tool | What you need | What you get |
+| :--- | :--- | :--- |
+| **Basic assessment** | Adult age and six everyday questions about smoking, blood pressure, cholesterol, diabetes, activity and family history | A personalised discussion guide. Choose “Not sure” to flag information to check. |
+| **Advanced model** | All 13 documented measurements, including exercise and imaging results | An experimental logistic regression score and its limitations |
+| **Research dashboard** | No personal information | Compare four models, two thresholds and seven charts. Download the reports and metrics. |
+
+[![CardioLab basic assessment](assets/assessment.png)](https://heart-disease-risk-model-xi.vercel.app)
+
+Both assessments run in the browser. The app sends no answers to a server and stores none in browser storage. Use **Edit answers** to revise a result or **Clear answers** to start over. Switching modes clears the form. **Print / Save PDF** opens the browser print dialog. Saved copies include your answers, so keep them private.
 
 > [!IMPORTANT]
 > This educational project has no clinical validation. It is not a medical device and does not provide medical advice.
 
-[![Dashboard showing the stacked ensemble at the tuned threshold](assets/dashboard.png)](https://heart-disease-risk-model-xi.vercel.app)
+### What the advanced score means
+
+The browser runs a class-weighted logistic regression trained on 242 records from the [UCI Cleveland dataset](https://archive.ics.uci.edu/dataset/45/heart+disease). The target is recorded coronary disease (`num > 0`). A higher score indicates a stronger match to the positive class. The score has no validated interpretation as a personal probability or future heart attack risk.
+
+The browser requires complete entries within the dataset’s observed ranges, including its limited sex categories and ages 29–77. Never guess a missing test result. Four of the 61 held-out rows lack required values. **ROC-AUC was 0.953 on the remaining 57 records.** This small historical sample cannot establish performance in other populations. The ensemble results below use a different model and test subset.
+
+The basic guide draws on [CDC risk factors](https://www.cdc.gov/heart-disease/risk-factors/index.html). For [possible heart attack symptoms](https://www.cdc.gov/heart-disease/about/heart-attack.html), contact local emergency services immediately.
 
 ## Results
+
+[![Dashboard showing the stacked ensemble at the tuned threshold](assets/dashboard.png)](https://heart-disease-risk-model-xi.vercel.app/research.html)
 
 The stacked ensemble achieved **0.959 ROC-AUC** on 61 held-out records (95% bootstrap interval 0.904–0.996). Training used the other 242 records with seed 42.
 
@@ -46,6 +64,16 @@ Lowering the threshold caught two additional positive cases and produced six ext
 pip install -r requirements.txt
 ```
 
+### Rebuild and verify the browser model
+
+The published site includes the fitted parameters. To regenerate them with Python and Node.js installed, run the following from the project root.
+
+```bash
+python export_browser.py
+```
+
+The exporter uses the same stratified split as the research run (seed 42). It checks browser scores against scikit-learn on all 297 complete rows to an absolute tolerance of 1e-12 before writing `dashboard/model.json`. This verifies implementation agreement. Only held-out rows contribute to the reported test score.
+
 ### Choose a dataset
 
 The heart CSV is included. Download the diabetes CSV separately if needed.
@@ -57,7 +85,7 @@ The heart CSV is included. Download the diabetes CSV separately if needed.
 The dataset type and target column are detected automatically
 (`Outcome` for Pima, `target` / `num` for heart).
 
-### Train
+### Train the research pipeline for heart disease or Pima diabetes
 
 Training replaces the local results and model. Use a separate checkout to preserve the published run.
 ```bash
@@ -87,6 +115,10 @@ flowchart LR
     E --> F[Held-out evaluation]
     F --> G[Vercel dashboard]
     E --> H[Local Streamlit app]
+    B --> I[Heart baseline export]
+    I --> J[Browser assessment]
+    style I fill:#0f766e,color:#fff
+    style J fill:#294bb8,color:#fff
     style A fill:#155ab6,color:#fff
     style B fill:#09796a,color:#fff
     style C fill:#7044b5,color:#fff
@@ -121,7 +153,8 @@ core.py            cleaning, features, preprocessing, schema, prediction (shared
 train.py           full training / evaluation pipeline
 app.py             Streamlit risk calculator
 requirements.txt   Python dependencies
-dashboard/         browser UI and favicon
+export_browser.py  fit and verify browser model
+dashboard/         assessments, model parameters, research UI and favicon
 build.mjs          static site build
 vercel.json        deployment settings
 results/           run report, metrics, feature rankings and seven PNG charts
@@ -130,13 +163,13 @@ models/model.joblib local trained model, threshold and schema (ignored by Git)
 
 ## Deployment
 
-Preview the results dashboard locally with Node.js and Python.
+Preview the assessments and dashboard locally with Node.js and Python.
 
 ```bash
 node build.mjs
 python3 -m http.server 8000 --directory dist
 ```
 
-Open [localhost:8000](http://localhost:8000). Vercel builds the connected GitHub project with the same Node command and serves `dist/`. The build copies the dashboard, saved results and both report formats. The calculator and training data stay outside the static site.
+Open [localhost:8000](http://localhost:8000). Vercel builds the connected GitHub project with the same Node command and serves `dist/`. The build copies the dashboard, saved results and both report formats. The Streamlit calculator and training data stay outside the static site.
 
 To publish a new heart run, update the reports, README values and screenshot alongside the generated results before pushing to `main`. For a manual production deployment from a linked checkout, run `npx vercel --prod`.
